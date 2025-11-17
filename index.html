@@ -1,60 +1,397 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Login Page</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f2f2f2;
-            display: flex;
-            height: 100vh;
-            justify-content: center;
-            align-items: center;
-        }
-        .login-box {
-            background: #fff;
-            padding: 30px;
-            width: 300px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        .login-box h2 {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .login-box input {
-            width: 100%;
-            padding: 10px;
-            margin: 8px 0;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-        }
-        .login-box button {
-            width: 100%;
-            padding: 10px;
-            background: #007bff;
-            color: #fff;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        .login-box button:hover {
-            background: #0056b3;
-        }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign In — Acme</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-1: #0f172a;       /* deep navy */
+      --accent-1: #6EE7B7;   /* mint */
+      --accent-2: #60A5FA;   /* sky */
+      --accent-3: #A78BFA;   /* violet */
+      --card-bg: rgba(255,255,255,0.06);
+      --glass: rgba(255,255,255,0.04);
+      --muted: rgba(255,255,255,0.7);
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(2,6,23,0.6);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(800px 400px at 10% 10%, rgba(96,165,250,0.08), transparent 10%),
+        radial-gradient(700px 350px at 90% 90%, rgba(167,139,250,0.06), transparent 10%),
+        linear-gradient(180deg, var(--bg-1) 0%, #071028 100%);
+      color: #E6EEF8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    /* Layout */
+    .container{
+      width:100%;
+      max-width:1080px;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:32px;
+      align-items:center;
+      padding:24px;
+    }
+
+    /* Left promotional panel */
+    .promo{
+      padding:36px;
+      border-radius:var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
+      min-height:420px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:18px;
+    }
+    .logo {
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      font-weight:700;
+      font-size:20px;
+      color: white;
+      text-decoration:none;
+    }
+    .logo svg{filter:drop-shadow(0 6px 16px rgba(0,0,0,0.45));}
+
+    h1{
+      margin:0;
+      font-size:34px;
+      line-height:1.05;
+    }
+    p.lead{
+      margin:0;
+      color:var(--muted);
+      max-width:60ch;
+    }
+
+    .features{
+      display:flex;
+      gap:12px;
+      margin-top:18px;
+      flex-wrap:wrap;
+    }
+    .chip{
+      padding:8px 12px;
+      border-radius:999px;
+      background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.03);
+      font-size:13px;
+      color:var(--muted);
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+    }
+    .chip .dot{
+      width:10px;height:10px;border-radius:50%;
+      background:linear-gradient(180deg,var(--accent-1),var(--accent-2));
+      box-shadow:0 4px 10px rgba(96,165,250,0.12);
+    }
+
+    /* Right login card */
+    .card{
+      padding:28px;
+      border-radius:20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      box-shadow: 0 6px 26px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .card h2{
+      margin:4px 0 16px 0;
+      font-size:20px;
+    }
+    .subtitle{color:var(--muted); font-size:14px; margin-bottom:12px}
+
+    form{display:flex; flex-direction:column; gap:12px}
+    label{font-size:13px; color:var(--muted)}
+    .input{
+      position:relative;
+    }
+    input[type="text"], input[type="password"], input[type="email"]{
+      width:100%;
+      padding:14px 44px 14px 14px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.06);
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      color: #EAF6FF;
+      outline:none;
+      font-size:15px;
+      transition: box-shadow .16s ease, transform .12s ease;
+    }
+    input::placeholder{color:rgba(230,238,248,0.5)}
+    input:focus{
+      box-shadow: 0 6px 22px rgba(96,165,250,0.12);
+      transform: translateY(-1px);
+      border-color: rgba(96,165,250,0.35);
+    }
+
+    .icon-right{
+      position:absolute;
+      right:10px;
+      top:50%;
+      transform:translateY(-50%);
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      color:var(--muted);
+      cursor:pointer;
+      user-select:none;
+    }
+
+    .row{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .checkbox{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    button.primary{
+      margin-top:6px;
+      width:100%;
+      padding:12px 16px;
+      border-radius:12px;
+      border: none;
+      font-weight:600;
+      font-size:15px;
+      cursor:pointer;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-3));
+      color:#071022;
+      box-shadow: 0 10px 25px rgba(96,165,250,0.12);
+      transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+    }
+    button.primary:hover{ transform: translateY(-3px); box-shadow: 0 18px 40px rgba(96,165,250,0.10); }
+    button.ghost{
+      padding:10px 14px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.06);
+      background:transparent;
+      color:var(--muted);
+      cursor:pointer;
+      font-size:14px;
+    }
+
+    .alt{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:center;
+      margin-top:6px;
+    }
+    .socials{display:flex; gap:8px}
+    .social-btn{
+      flex:1;
+      padding:10px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.04);
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      justify-content:center;
+      color:var(--muted);
+      font-size:13px;
+      cursor:pointer;
+    }
+
+    .note{font-size:13px; color:var(--muted); text-align:center; margin-top:8px}
+
+    /* success message */
+    .success {
+      display:none;
+      padding:12px;
+      border-radius:10px;
+      background: linear-gradient(90deg, rgba(110,231,183,0.12), rgba(96,165,250,0.08));
+      color:#DFF8EF;
+      font-weight:600;
+      text-align:center;
+    }
+
+    /* footer */
+    .credit{margin-top:16px; font-size:12px; color:rgba(255,255,255,0.5); text-align:center}
+
+    /* responsiveness */
+    @media (max-width:900px){
+      .container{grid-template-columns:1fr; gap:18px; padding:18px}
+      .promo{order:2}
+      .card{order:1}
+    }
+  </style>
 </head>
 <body>
+  <main class="container" role="main">
+    <section class="promo" aria-hidden="false">
+      <a class="logo" href="#" aria-label="Acme home">
+        <!-- simple SVG mark -->
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="24" rx="6" fill="url(#g)"/>
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#6EE7B7"/>
+              <stop offset="1" stop-color="#60A5FA"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        Acme
+      </a>
 
-    <div class="login-box">
-        <h2>Login</h2>
-        <form>
-            <input type="text" placeholder="Username" required>
-            <input type="password" placeholder="Password" required>
-            <button type="submit">Login</button>
-        </form>
-    </div>
+      <h1>Welcome back — fast, secure sign in</h1>
+      <p class="lead">Sign in to access your dashboard, manage projects and collaborate with your team.
+        Designed for performance and clarity — accessible on all devices.</p>
 
+      <div class="features">
+        <span class="chip"><span class="dot"></span> SSO & OAuth</span>
+        <span class="chip"><span class="dot"></span> 99.99% uptime</span>
+        <span class="chip"><span class="dot"></span> Enterprise-grade security</span>
+      </div>
+
+      <p style="margin-top:12px;color:var(--muted);font-size:13px">Need an account? <a href="#" style="color:var(--accent-1);text-decoration:none;font-weight:600">Register</a></p>
+    </section>
+
+    <aside class="card" aria-labelledby="signin-title">
+      <div class="success" id="successBox" role="status">Signed in successfully — redirecting…</div>
+
+      <h2 id="signin-title">Sign in to your account</h2>
+      <p class="subtitle">Enter your credentials to continue</p>
+
+      <form id="loginForm" novalidate>
+        <div>
+          <label for="userEmail">Email</label>
+          <div class="input">
+            <input id="userEmail" type="email" name="email" required placeholder="you@company.com" aria-describedby="emailHelp">
+            <span class="icon-right" title="email">
+              <!-- @ icon -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 4h16v16H4z" fill="rgba(255,255,255,0.03)"/>
+                <path d="M4 8l8 5 8-5" stroke="rgba(255,255,255,0.45)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <label for="userPassword">Password</label>
+          <div class="input">
+            <input id="userPassword" type="password" name="password" required minlength="6" placeholder="Enter your password">
+            <span class="icon-right" id="togglePwd" title="show/hide password" aria-pressed="false">
+              <!-- eye icon -->
+              <svg id="eyeOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="3" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+              </svg>
+              <svg id="eyeClosed" width="18" height="18" viewBox="0 0 24 24" fill="none" style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 3l18 18" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2 12s4-7 10-7c2.4 0 4.6.7 6.4 1.9" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:4px;">
+          <label class="checkbox"><input type="checkbox" id="remember" /> Remember me</label>
+          <a href="#" class="ghost" style="text-decoration:none;color:var(--muted)">Forgot?</a>
+        </div>
+
+        <button class="primary" type="submit">Sign in</button>
+
+        <div class="alt">
+          <div style="flex:1;height:1px;background:rgba(255,255,255,0.03)"></div>
+          <div style="font-size:13px;color:var(--muted);padding:0 10px">or continue with</div>
+          <div style="flex:1;height:1px;background:rgba(255,255,255,0.03)"></div>
+        </div>
+
+        <div class="socials" style="margin-top:8px;">
+          <button type="button" class="social-btn" onclick="alert('SAML/Google SSO not configured in demo')">
+            <!-- Google icon simplified -->
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M21 12.3c0-.7-.1-1.4-.4-2H12v3.8h5.3c-.2 1.1-.9 2.2-1.9 2.9v2.4h3.1c1.8-1.7 2.9-4.1 2.9-6.9z" fill="rgba(255,255,255,0.7)"/></svg>
+            Google
+          </button>
+          <button type="button" class="social-btn" onclick="alert('GitHub login not configured in demo')">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M12 .5C5.7.5.9 5.3.9 11.6c0 4.6 3 8.5 7.2 9.9.5.1.7-.2.7-.5v-1.8c-2.9.6-3.6-1.3-3.6-1.3-.5-1.4-1.3-1.8-1.3-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.7 2.6 1.2 3.1.9.1-.7.4-1.2.7-1.5-2.3-.3-4.6-1.1-4.6-5 0-1.1.4-1.9 1.1-2.6-.1-.3-.5-1.4.1-2.8 0 0 .9-.3 3 1 0-.2.1-.5.4-1-2.4-.3-4.9-1.2-4.9-5.3 0-1.1.4-2 1.1-2.7-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1C9 3.6 10.5 3.4 12 3.4c1.5 0 3 .2 4.4.6 2.1-1.3 3-1 3-1 .6 1.5.2 2.6.1 2.9.7.7 1.1 1.6 1.1 2.7 0 4.1-2.6 5-5.1 5.2.4.3.7.9.7 1.9v2.9c0 .3.2.6.7.5C20.1 20.1 22.9 16.2 22.9 11.6 22.9 5.3 18.1.5 12 .5z" fill="rgba(255,255,255,0.7)"/></svg>
+            GitHub
+          </button>
+        </div>
+
+        <div class="note">By continuing you agree to our <a href="#" style="color:var(--accent-1);text-decoration:none">Terms</a> & <a href="#" style="color:var(--accent-1);text-decoration:none">Privacy</a>.</div>
+      </form>
+
+      <div class="credit">© <span id="year"></span> Acme — Built with care</div>
+    </aside>
+  </main>
+
+  <script>
+    // small UI helpers
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const toggle = document.getElementById('togglePwd');
+    const pwd = document.getElementById('userPassword');
+    const eyeOpen = document.getElementById('eyeOpen');
+    const eyeClosed = document.getElementById('eyeClosed');
+    toggle.addEventListener('click', () => {
+      const showing = pwd.type === 'text';
+      pwd.type = showing ? 'password' : 'text';
+      eyeOpen.style.display = showing ? 'block' : 'none';
+      eyeClosed.style.display = showing ? 'none' : 'block';
+      toggle.setAttribute('aria-pressed', String(!showing));
+    });
+
+    // simple form submit handling with validation and nice success UI
+    const form = document.getElementById('loginForm');
+    const successBox = document.getElementById('successBox');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // native validity check
+      if (!form.checkValidity()) {
+        // find the first invalid element and focus it
+        const el = form.querySelector(':invalid');
+        el.focus();
+        // small shake or highlight could be added; for now, quick visual feedback
+        el.style.boxShadow = '0 8px 30px rgba(200,60,60,0.15)';
+        setTimeout(()=> el.style.boxShadow = '', 900);
+        return;
+      }
+
+      // demo: show success message, then "redirect"
+      successBox.style.display = 'block';
+      form.style.opacity = '0.6';
+      form.querySelector('button.primary').disabled = true;
+
+      // simulate redirect after short delay (this is demo-only)
+      setTimeout(() => {
+        // In real app, do real authentication / redirect here
+        successBox.textContent = 'Signed in — welcome back!';
+      }, 800);
+    });
+  </script>
 </body>
 </html>
